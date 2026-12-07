@@ -34,7 +34,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release:        5.9%{?extra_version:.%{extra_version}}.2%{?dist}
+Release:        5.9%{?extra_version:.%{extra_version}}.3%{?dist}
 License: BSD
 Url: https://www.unbound.net/
 Source: https://www.unbound.net/downloads/%{name}-%{version}%{?extra_version}.tar.gz
@@ -102,6 +102,10 @@ Patch17: unbound-1.16.2-cve-2024-43167.patch
 Patch18: unbound-1.16.2-cve-2024-43168.patch
 # CVE-2026-81642 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/unbound/-/raw/9973f761c38e70678620c73cea2fe17a74904265/SOURCES/unbound-1.26.1-CVE-2026-81642.patch
 Patch19: unbound-1.16.2-CVE-2026-81642.patch
+# CVE-2026-81634 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/unbound/-/raw/c8/SOURCES/unbound-1.26.1-CVE-2026-81634.patch
+Patch20: unbound-1.16.2-CVE-2026-81634.patch
+# CVE-2026-82717
+Patch21: unbound-1.16.2-CVE-2026-82717.patch
 
 BuildRequires: gdb
 BuildRequires: gcc, make
@@ -220,6 +224,8 @@ pushd %{pkgname}
 %patch17 -p2 -b .cve-2024-43167
 %patch18 -p2 -b .cve-2024-43168
 %patch19 -p2 -b .CVE-2026-81642
+%patch20 -p2 -b .CVE-2026-81634
+%patch21 -p2 -b .CVE-2026-82717
 
 
 # copy common doc files - after here, since it may be patched
@@ -487,6 +493,10 @@ popd
 %verify(not md5 size mtime) %{_sharedstatedir}/%{name}/root.key
 
 %changelog
+* Thu Nov 26 2026 pmp <packager@ciq.com> - 1.16.2-5.9.3
+- Fix CVE-2026-81634
+- Fix CVE-2026-82717
+
 * Thu Oct 29 2026 Jeff Uphoff <juphoff@ciq.com> - 1.16.2-5.9.2
 - Fix CVE-2026-81642
 
