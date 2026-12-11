@@ -30,7 +30,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release:        3%{?extra_version:.%{extra_version}}.3%{?dist}.5
+Release:        3%{?extra_version:.%{extra_version}}.4%{?dist}.5
 License: BSD
 Url: https://nlnetlabs.nl/projects/unbound/
 Source: https://nlnetlabs.nl/downloads/%{name}/%{name}-%{version}%{?extra_version}.tar.gz
@@ -90,6 +90,8 @@ Patch16: unbound-1.16.2-cve-2026-44608.patch
 Patch17: unbound-CVE-2026-44690-adapted.patch
 # CVE-2026-81642 - upstream fix https://github.com/NLnetLabs/unbound/commit/8c2e0fd6cc5b6eaa618ac72227808824b4edee7c plus its unit test https://github.com/NLnetLabs/unbound/commit/3a6ba0da81536020dc2244f6da6d6a9d60d4e063 (lines unchanged; regenerated against 1.16.2, paths rooted at unbound-1.16.2/ for -p2)
 Patch18: unbound-1.16.2-CVE-2026-81642.patch
+# CVE-2026-33278
+Patch19: unbound-1.16.2-CVE-2026-33278.patch
 
 BuildRequires: gcc, make
 BuildRequires: flex, openssl-devel
@@ -236,6 +238,7 @@ pushd %{pkgname}
 %patch16 -p2
 %patch17 -p2
 %patch18 -p2
+%patch19 -p2
 
 # only for snapshots
 autoreconf -iv
@@ -507,6 +510,9 @@ popd
 %attr(0644,root,root) %config %{_sysconfdir}/%{name}/root.key
 
 %changelog
+* Sat Nov 21 2026 pmp <packager@ciq.com> - 1.16.2-3.4.5
+- Fix CVE-2026-33278
+
 * Fri Nov 06 2026 pmp <packager@ciq.com> - 1.16.2-3.3.5
 - Fix CVE-2026-81642
 
