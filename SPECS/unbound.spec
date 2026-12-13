@@ -30,7 +30,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release:        3%{?extra_version:.%{extra_version}}.4%{?dist}.5
+Release:        3%{?extra_version:.%{extra_version}}.5%{?dist}.5
 License: BSD
 Url: https://nlnetlabs.nl/projects/unbound/
 Source: https://nlnetlabs.nl/downloads/%{name}/%{name}-%{version}%{?extra_version}.tar.gz
@@ -92,6 +92,12 @@ Patch17: unbound-CVE-2026-44690-adapted.patch
 Patch18: unbound-1.16.2-CVE-2026-81642.patch
 # CVE-2026-33278
 Patch19: unbound-1.16.2-CVE-2026-33278.patch
+# CVE-2026-81634 - adapted from nlnetlabs.nl: https://nlnetlabs.nl/downloads/unbound/patch_CVE-2026-81634.diff (paths re-rooted from the repository root to unbound-1.16.2)
+Patch20: unbound-1.16.2-CVE-2026-81634.patch
+# CVE-2026-82717 - from al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com: https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/blobstore/b83513c2dd6e4bac02889c1970c8743dbb521d6df3b6aa183b218435084e4631/unbound-1.17.1-1.amzn2023.0.19.src.rpm
+Patch21: unbound-1.16.2-CVE-2026-82717.patch
+# CVE-2026-129515 - adapted from nlnetlabs.nl: https://nlnetlabs.nl/downloads/unbound/patch_CVE-2026-129515.diff (paths re-rooted from the repository root to unbound-1.16.2)
+Patch22: unbound-1.16.2-CVE-2026-129515.patch
 
 BuildRequires: gcc, make
 BuildRequires: flex, openssl-devel
@@ -239,6 +245,9 @@ pushd %{pkgname}
 %patch17 -p2
 %patch18 -p2
 %patch19 -p2
+%patch20 -p2
+%patch21 -p2
+%patch22 -p2
 
 # only for snapshots
 autoreconf -iv
@@ -510,6 +519,11 @@ popd
 %attr(0644,root,root) %config %{_sysconfdir}/%{name}/root.key
 
 %changelog
+* Sat Dec 12 2026 pmp <packager@ciq.com> - 1.16.2-3.5.5
+- Fix CVE-2026-81634
+- Fix CVE-2026-82717
+- Fix CVE-2026-129515
+
 * Sat Nov 21 2026 pmp <packager@ciq.com> - 1.16.2-3.4.5
 - Fix CVE-2026-33278
 
