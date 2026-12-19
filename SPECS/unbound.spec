@@ -30,7 +30,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release:        19%{?extra_version:.%{extra_version}}.3%{?dist}.1
+Release:        19%{?extra_version:.%{extra_version}}.4%{?dist}.1
 License: BSD
 Url: https://nlnetlabs.nl/projects/unbound/
 Source: https://nlnetlabs.nl/downloads/%{name}/%{name}-%{version}%{?extra_version}.tar.gz
@@ -105,6 +105,10 @@ Patch20: unbound-1.16.2-CVE-2026-44690.patch
 Patch21: unbound-1.16.2-CVE-2026-81634.patch
 # CVE-2026-81642 -- patch body from the amazon backport for unbound 1.17.1 (upstream fix 8c2e0fd6cc5b6eaa618ac72227808824b4edee7c + its regression test), paths re-rooted for this spec's %%autopatch -p2: https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/blobstore/7e81fead46fb6bdb23034e3c9a2e8ca15e56478afa27757c2ef6a8528e9180ce/unbound-1.17.1-1.amzn2023.0.17.src.rpm
 Patch22: unbound-1.16.2-CVE-2026-81642.patch
+# CVE-2026-82717 -- adapted from the Rocky Linux c8 fix patch: https://git.rockylinux.org/staging/src-rhel/rpms/unbound/-/raw/c8/SOURCES/unbound-1.26.1-CVE-2026-82717.patch (upstream 0d4a6a63dd71050d216a467b488e28176f2599df; the upstream iterator/iter_scrub.c hunk is inapplicable to 1.16.2 -- synth_cname_rrset writes the CNAME TTL into a region-allocated copy with rr_first->outside_packet = 1 and never mutates the packet buffer)
+Patch23: unbound-1.16.2-CVE-2026-82717.patch
+# CVE-2026-129515 - adapted from nlnetlabs.nl: https://nlnetlabs.nl/downloads/unbound/patch_CVE-2026-129515.diff (paths re-rooted from the repository root to unbound-1.16.2)
+Patch24: unbound-1.16.2-CVE-2026-129515.patch
 
 BuildRequires: gcc, make
 BuildRequires: flex, openssl-devel
@@ -536,6 +540,10 @@ popd
 %{_prefix}/lib/dracut/modules.d/99unbound
 
 %changelog
+* Sat Nov 14 2026 pmp <packager@ciq.com> - 1.16.2-19.4.1
+- Fix CVE-2026-82717
+- Fix CVE-2026-129515
+
 * Fri Oct 30 2026 pmp <packaging@ciq.com> - 1.16.2-19.3.1
 - Fix CVE-2026-81634
 - Fix CVE-2026-81642
